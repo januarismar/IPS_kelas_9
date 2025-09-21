@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sejarah Indonesia Pasca-Kemerdekaan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .timeline-line { background: linear-gradient(to bottom, #ef4444, #f97316, #eab308, #22c55e, #3b82f6); }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-4px); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1); }
+        .quiz-correct { animation: correctPulse 0.6s ease-in-out; }
+        .quiz-wrong { animation: wrongShake 0.6s ease-in-out; }
+        @keyframes correctPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        @keyframes wrongShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen">
+    <!-- Header -->
+    <header class="bg-white shadow-lg">
+        <div class="max-w-6xl mx-auto px-4 py-6">
+            <h1 class="text-3xl font-bold text-gray-800 text-center">🇮🇩 Sejarah Indonesia Pasca-Kemerdekaan</h1>
+            <p class="text-gray-600 text-center mt-2">Pelajari perjalanan bangsa Indonesia dari 1945 hingga sekarang</p>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="bg-white border-b sticky top-0 z-40">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex justify-center space-x-8">
+                <button onclick="showSection('timeline')" class="nav-btn py-4 px-6 text-blue-600 border-b-2 border-blue-600 font-medium">Timeline</button>
+                <button onclick="showSection('cards')" class="nav-btn py-4 px-6 text-gray-600 hover:text-blue-600 font-medium">Kartu Belajar</button>
+                <button onclick="showSection('quiz')" class="nav-btn py-4 px-6 text-gray-600 hover:text-blue-600 font-medium">Kuis</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto px-4 py-8">
+        <!-- Timeline Section -->
+        <section id="timeline-section" class="section">
+            <div class="text-center mb-8">
+                <h2 class="text-2xl font-bold text-gray-800 mb-2">Timeline Sejarah</h2>
+                <p class="text-gray-600">Klik pada setiap periode untuk mempelajari lebih detail</p>
+            </div>
+            
+            <div class="relative">
+                <div class="timeline-line absolute left-1/2 transform -translate-x-1/2 w-1 h-full"></div>
+                
+                <!-- Timeline Items -->
+                <div class="space-y-12">
+                    <div class="timeline-item flex items-center" data-period="1945-1949">
+                        <div class="w-1/2 pr-8 text-right">
+                            <div class="bg-red-500 text-white p-6 rounded-lg shadow-lg cursor-pointer card-hover" onclick="showTimelineDetail(0)">
+                                <h3 class="text-xl font-bold mb-2">Masa Kemerdekaan</h3>
+                                <p class="text-red-100">1945-1949</p>
+                                <p class="text-sm mt-2">Proklamasi & Perang Kemerdekaan</p>
+                            </div>
+                        </div>
+                        <div class="w-8 h-8 bg-red-500 rounded-full border-4 border-white shadow-lg z-10"></div>
+                        <div class="w-1/2 pl-8"></div>
+                    </div>
+
+                    <div class="timeline-item flex items-center" data-period="1950-1959">
+                        <div class="w-1/2 pr-8"></div>
+                        <div class="w-8 h-8 bg-orange-500 rounded-full border-4 border-white shadow-lg z-10"></div>
+                        <div class="w-1/2 pl-8">
+                            <div class="bg-orange-500 text-white p-6 rounded-lg shadow-lg cursor-pointer card-hover" onclick="showTimelineDetail(1)">
+                                <h3 class="text-xl font-bold mb-2">Demokrasi Parlementer</h3>
+                                <p class="text-orange-100">1950-1959</p>
+                                <p class="text-sm mt-2">Sistem Multi-Partai</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item flex items-center" data-period="1959-1966">
+                        <div class="w-1/2 pr-8 text-right">
+                            <div class="bg-yellow-500 text-white p-6 rounded-lg shadow-lg cursor-pointer card-hover" onclick="showTimelineDetail(2)">
+                                <h3 class="text-xl font-bold mb-2">Demokrasi Terpimpin</h3>
+                                <p class="text-yellow-100">1959-1966</p>
+                                <p class="text-sm mt-2">Dekret Presiden & G30S/PKI</p>
+                            </div>
+                        </div>
+                        <div class="w-8 h-8 bg-yellow-500 rounded-full border-4 border-white shadow-lg z-10"></div>
+                        <div class="w-1/2 pl-8"></div>
+                    </div>
+
+                    <div class="timeline-item flex items-center" data-period="1966-1998">
+                        <div class="w-1/2 pr-8"></div>
+                        <div class="w-8 h-8 bg-green-500 rounded-full border-4 border-white shadow-lg z-10"></div>
+                        <div class="w-1/2 pl-8">
+                            <div class="bg-green-500 text-white p-6 rounded-lg shadow-lg cursor-pointer card-hover" onclick="showTimelineDetail(3)">
+                                <h3 class="text-xl font-bold mb-2">Orde Baru</h3>
+                                <p class="text-green-100">1966-1998</p>
+                                <p class="text-sm mt-2">Era Soeharto & Pembangunan</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item flex items-center" data-period="1998-Sekarang">
+                        <div class="w-1/2 pr-8 text-right">
+                            <div class="bg-blue-500 text-white p-6 rounded-lg shadow-lg cursor-pointer card-hover" onclick="showTimelineDetail(4)">
+                                <h3 class="text-xl font-bold mb-2">Era Reformasi</h3>
+                                <p class="text-blue-100">1998-Sekarang</p>
+                                <p class="text-sm mt-2">Demokrasi & Transparansi</p>
+                            </div>
+                        </div>
+                        <div class="w-8 h-8 bg-blue-500 rounded-full border-4 border-white shadow-lg z-10"></div>
+                        <div class="w-1/2 pl-8"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cards Section -->
+        <section id="cards-section" class="section hidden">
+            <div class="text-center mb-8">
+                <h2 class="text-2xl font-bold text-gray-800 mb-2">Kartu Pembelajaran</h2>
+                <p class="text-gray-600">Klik kartu untuk membalik dan melihat detail</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="cards-container">
+                <!-- Cards will be generated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Quiz Section -->
+        <section id="quiz-section" class="section hidden">
+            <div class="text-center mb-8">
+                <h2 class="text-2xl font-bold text-gray-800 mb-2">Kuis Sejarah</h2>
+                <p class="text-gray-600">Uji pemahaman Anda tentang sejarah Indonesia</p>
+            </div>
+            
+            <div class="max-w-2xl mx-auto">
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <div class="flex justify-between items-center mb-6">
+                        <span class="text-sm text-gray-500">Pertanyaan <span id="current-question">1</span> dari <span id="total-questions">20</span></span>
+                        <span class="text-sm text-gray-500">Skor: <span id="score">0</span></span>
+                    </div>
+                    
+                    <div id="quiz-container">
+                        <h3 class="text-lg font-semibold mb-4" id="question-text"></h3>
+                        <div class="space-y-3" id="options-container"></div>
+                        <button id="next-btn" class="mt-6 bg-blue-500 text-white px-6 py-2 rounded-lg hover:bg-blue-600 transition-colors hidden" onclick="nextQuestion()">Pertanyaan Selanjutnya</button>
+                    </div>
+                    
+                    <div id="quiz-result" class="hidden text-center">
+                        <h3 class="text-2xl font-bold mb-4">Kuis Selesai!</h3>
+                        <p class="text-lg mb-4">Skor Anda: <span id="final-score"></span>/20</p>
+                        <p class="text-gray-600 mb-6" id="result-message"></p>
+                        <button onclick="restartQuiz()" class="bg-blue-500 text-white px-6 py-3 rounded-lg hover:bg-blue-600 transition-colors">Mulai Lagi</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal for Timeline Details -->
+    <div id="timeline-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-lg max-w-2xl w-full max-h-96 overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-2xl font-bold" id="modal-title"></h3>
+                    <button onclick="closeModal()" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+                </div>
+                <div id="modal-content"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data for the application
+        const timelineData = [
+            {
+                title: "Masa Kemerdekaan Indonesia (1945-1949)",
+                period: "1945-1949",
+                content: "Masa ini dimulai dengan Proklamasi Kemerdekaan pada 17 Agustus 1945, yang dibacakan oleh Soekarno dan Hatta di Jakarta. Peristiwa ini merupakan puncak perjuangan bangsa setelah menyerahnya Jepang dalam Perang Dunia II. Pasca-proklamasi, Indonesia segera membentuk sistem pemerintahan awal yang didasarkan pada Undang-Undang Dasar 1945. Soekarno diangkat sebagai presiden dan Hatta sebagai wakil presiden. Pemerintahan ini menghadapi tantangan besar, termasuk kedatangan kembali Belanda yang ingin merebut kedaulatan, yang memicu perang kemerdekaan dan perundingan-perundingan diplomasi.",
+                keyPoints: ["Proklamasi 17 Agustus 1945", "Soekarno sebagai Presiden", "Hatta sebagai Wakil Presiden", "UUD 1945", "Perang Kemerdekaan melawan Belanda"]
+            },
+            {
+                title: "Demokrasi Parlementer (1950-1959)",
+                period: "1950-1959",
+                content: "Setelah pengakuan kedaulatan, Indonesia memasuki era Demokrasi Parlementer. Ciri utamanya adalah sistem multi-partai yang sangat dinamis, di mana kabinet (pemerintah) dipimpin oleh perdana menteri dan bertanggung jawab kepada parlemen. Stabilitas politik sangat rapuh, ditandai oleh seringnya jatuh bangun kabinet akibat mosi tidak percaya dari parlemen. Tokoh-tokoh penting pada masa ini termasuk Mohammad Natsir, Sukiman, dan Ali Sastroamidjojo. Kestabilan yang tidak kunjung datang menjadi alasan Soekarno untuk mengakhiri sistem ini.",
+                keyPoints: ["Sistem multi-partai", "Kabinet dipimpin Perdana Menteri", "Sering jatuh bangun kabinet", "Tokoh: Mohammad Natsir, Sukiman, Ali Sastroamidjojo", "Ketidakstabilan politik"]
+            },
+            {
+                title: "Demokrasi Terpimpin (1959-1966)",
+                period: "1959-1966",
+                content: "Masa ini dimulai dengan Dekret Presiden 5 Juli 1959, yang membubarkan Konstituante dan kembali ke UUD 1945. Soekarno berupaya mengendalikan politik melalui konsep 'Demokrasi Terpimpin'. Ciri utamanya adalah kekuasaan yang berpusat pada presiden. Kebijakan penting yang diambil adalah pembentukan kabinet yang didominasi oleh tokoh-tokoh pro-Soekarno, dan penguatan peran militer. Namun, ketidakstabilan politik memuncak dengan terjadinya Peristiwa G30S/PKI pada 30 September 1965, yang menewaskan sejumlah jenderal. Peristiwa ini menjadi titik balik penting dan memicu pergolakan politik yang akhirnya mengakhiri kekuasaan Soekarno.",
+                keyPoints: ["Dekret Presiden 5 Juli 1959", "Kembali ke UUD 1945", "Kekuasaan terpusat pada Presiden", "Penguatan peran militer", "Peristiwa G30S/PKI 1965"]
+            },
+            {
+                title: "Orde Baru (1966-1998)",
+                period: "1966-1998",
+                content: "Orde Baru dimulai setelah kekuasaan Soekarno beralih ke Soeharto. Latar belakangnya adalah penumpasan G30S/PKI dan ketidakstabilan politik. Ciri utama rezim ini adalah pemerintahan yang sangat sentralistik, otoriter, dan stabil, dengan fokus pada pembangunan ekonomi yang pesat. Namun, di balik pembangunan, Orde Baru juga dikenal dengan praktik KKN (korupsi, kolusi, dan nepotisme) yang merajalela. Krisis moneter 1997-1998 menjadi pemicu utama jatuhnya Orde Baru, yang ditandai oleh gelombang unjuk rasa mahasiswa dan tuntutan reformasi.",
+                keyPoints: ["Soeharto berkuasa", "Pemerintahan sentralistik dan otoriter", "Pembangunan ekonomi pesat", "Praktik KKN merajalela", "Krisis moneter 1997-1998"]
+            },
+            {
+                title: "Era Reformasi (1998-Sekarang)",
+                period: "1998-Sekarang",
+                content: "Era Reformasi dimulai dengan pengunduran diri Soeharto pada Mei 1998. Tuntutan utama reformasi mencakup tuntutan politik, yaitu penghapusan KKN, penegakan hukum, dan amandemen UUD 1945. Tujuan utamanya adalah menciptakan sistem politik yang lebih demokratis dan transparan. Perubahan yang signifikan mencakup pemilihan presiden dan wakil presiden secara langsung, otonomi daerah, serta kebebasan berpendapat. Hingga kini, Indonesia terus berupaya memperkuat demokrasi, meskipun masih menghadapi tantangan dalam bidang politik dan ekonomi.",
+                keyPoints: ["Pengunduran diri Soeharto Mei 1998", "Penghapusan KKN", "Amandemen UUD 1945", "Pilpres langsung", "Otonomi daerah"]
+            }
+        ];
+
+        const quizData = [
+            {
+                question: "Kapan Proklamasi Kemerdekaan Indonesia dibacakan?",
+                options: ["16 Agustus 1945", "17 Agustus 1945", "18 Agustus 1945", "19 Agustus 1945"],
+                correct: 1
+            },
+            {
+                question: "Siapa yang menjadi Presiden pertama Indonesia?",
+                options: ["Mohammad Hatta", "Soekarno", "Soeharto", "Mohammad Natsir"],
+                correct: 1
+            },
+            {
+                question: "Periode Demokrasi Parlementer berlangsung pada tahun?",
+                options: ["1945-1949", "1950-1959", "1959-1966", "1966-1998"],
+                correct: 1
+            },
+            {
+                question: "Dekret Presiden yang mengakhiri Demokrasi Parlementer dikeluarkan pada tanggal?",
+                options: ["5 Juli 1959", "17 Agustus 1959", "30 September 1965", "21 Mei 1998"],
+                correct: 0
+            },
+            {
+                question: "Peristiwa G30S/PKI terjadi pada tanggal?",
+                options: ["30 September 1965", "1 Oktober 1965", "30 September 1966", "1 Oktober 1966"],
+                correct: 0
+            },
+            {
+                question: "Orde Baru dipimpin oleh?",
+                options: ["Soekarno", "Soeharto", "B.J. Habibie", "Megawati"],
+                correct: 1
+            },
+            {
+                question: "Krisis moneter yang memicu jatuhnya Orde Baru terjadi pada tahun?",
+                options: ["1996-1997", "1997-1998", "1998-1999", "1999-2000"],
+                correct: 1
+            },
+            {
+                question: "Era Reformasi dimulai dengan pengunduran diri Soeharto pada?",
+                options: ["Mei 1998", "Juni 1998", "Juli 1998", "Agustus 1998"],
+                correct: 0
+            },
+            {
+                question: "Ciri utama Demokrasi Terpimpin adalah?",
+                options: ["Sistem multi-partai", "Kekuasaan terpusat pada presiden", "Kabinet dipimpin perdana menteri", "Otonomi daerah"],
+                correct: 1
+            },
+            {
+                question: "Salah satu tuntutan utama Era Reformasi adalah?",
+                options: ["Kembali ke UUD 1945", "Penghapusan KKN", "Pembentukan kabinet", "Penguatan militer"],
+                correct: 1
+            },
+            {
+                question: "Siapa yang menjadi Wakil Presiden pertama Indonesia?",
+                options: ["Mohammad Hatta", "Soekarno", "Soeharto", "Mohammad Natsir"],
+                correct: 0
+            },
+            {
+                question: "UUD yang digunakan pada masa kemerdekaan awal adalah?",
+                options: ["UUD 1950", "UUD 1945", "Konstitusi RIS", "UUD Sementara"],
+                correct: 1
+            },
+            {
+                question: "Salah satu tokoh penting pada masa Demokrasi Parlementer adalah?",
+                options: ["Soeharto", "Mohammad Natsir", "B.J. Habibie", "Megawati"],
+                correct: 1
+            },
+            {
+                question: "Konstituante dibubarkan melalui?",
+                options: ["Dekret Presiden 5 Juli 1959", "Supersemar", "TAP MPR", "Referendum"],
+                correct: 0
+            },
+            {
+                question: "Masa Demokrasi Terpimpin berakhir karena?",
+                options: ["Krisis ekonomi", "Peristiwa G30S/PKI", "Demonstrasi mahasiswa", "Intervensi asing"],
+                correct: 1
+            },
+            {
+                question: "Ciri utama Orde Baru dalam bidang politik adalah?",
+                options: ["Demokratis", "Sentralistik dan otoriter", "Liberal", "Sosialis"],
+                correct: 1
+            },
+            {
+                question: "KKN dalam Orde Baru kepanjangan dari?",
+                options: ["Korupsi, Kolusi, Nepotisme", "Kekuasaan, Kontrol, Negara", "Kabinet, Konstitusi, Nasional", "Koordinasi, Komunikasi, Nasionalisme"],
+                correct: 0
+            },
+            {
+                question: "Amandemen UUD 1945 dilakukan pada era?",
+                options: ["Orde Lama", "Orde Baru", "Reformasi", "Demokrasi Parlementer"],
+                correct: 2
+            },
+            {
+                question: "Pemilihan presiden secara langsung pertama kali dilakukan pada tahun?",
+                options: ["1999", "2004", "2009", "2014"],
+                correct: 1
+            },
+            {
+                question: "Otonomi daerah mulai diterapkan pada era?",
+                options: ["Orde Lama", "Orde Baru", "Reformasi", "Demokrasi Terpimpin"],
+                correct: 2
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let selectedAnswer = null;
+
+        // Navigation functions
+        function showSection(sectionName) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionName + '-section').classList.remove('hidden');
+            
+            // Update navigation
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('text-blue-600', 'border-b-2', 'border-blue-600');
+                btn.classList.add('text-gray-600');
+            });
+            
+            event.target.classList.remove('text-gray-600');
+            event.target.classList.add('text-blue-600', 'border-b-2', 'border-blue-600');
+            
+            // Initialize section if needed
+            if (sectionName === 'cards') {
+                generateCards();
+            } else if (sectionName === 'quiz') {
+                initQuiz();
+            }
+        }
+
+        // Timeline functions
+        function showTimelineDetail(index) {
+            const data = timelineData[index];
+            document.getElementById('modal-title').textContent = data.title;
+            
+            let content = `
+                <p class="text-gray-600 mb-4"><strong>Periode:</strong> ${data.period}</p>
+                <p class="text-gray-700 mb-6">${data.content}</p>
+                <h4 class="font-semibold text-lg mb-3">Poin Penting:</h4>
+                <ul class="list-disc list-inside space-y-2">
+                    ${data.keyPoints.map(point => `<li class="text-gray-700">${point}</li>`).join('')}
+                </ul>
+            `;
+            
+            document.getElementById('modal-content').innerHTML = content;
+            document.getElementById('timeline-modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('timeline-modal').classList.add('hidden');
+        }
+
+        // Cards functions
+        function generateCards() {
+            const container = document.getElementById('cards-container');
+            if (container.children.length > 0) return; // Already generated
+            
+            timelineData.forEach((data, index) => {
+                const colors = ['bg-red-500', 'bg-orange-500', 'bg-yellow-500', 'bg-green-500', 'bg-blue-500'];
+                const card = document.createElement('div');
+                card.className = 'card-hover cursor-pointer';
+                card.innerHTML = `
+                    <div class="flip-card w-full h-64">
+                        <div class="flip-card-inner relative w-full h-full transition-transform duration-700" style="transform-style: preserve-3d;">
+                            <div class="flip-card-front absolute w-full h-full ${colors[index]} text-white rounded-lg p-6 flex flex-col justify-center items-center text-center" style="backface-visibility: hidden;">
+                                <h3 class="text-xl font-bold mb-2">${data.title.split('(')[0]}</h3>
+                                <p class="text-sm opacity-90">${data.period}</p>
+                                <p class="text-xs mt-4 opacity-75">Klik untuk detail</p>
+                            </div>
+                            <div class="flip-card-back absolute w-full h-full bg-white rounded-lg p-4 shadow-lg" style="backface-visibility: hidden; transform: rotateY(180deg);">
+                                <h4 class="font-semibold text-gray-800 mb-3">Poin Penting:</h4>
+                                <ul class="text-sm text-gray-600 space-y-1">
+                                    ${data.keyPoints.slice(0, 4).map(point => `<li>• ${point}</li>`).join('')}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                card.addEventListener('click', () => {
+                    const inner = card.querySelector('.flip-card-inner');
+                    const isFlipped = inner.style.transform === 'rotateY(180deg)';
+                    inner.style.transform = isFlipped ? 'rotateY(0deg)' : 'rotateY(180deg)';
+                });
+                
+                container.appendChild(card);
+            });
+        }
+
+        // Quiz functions
+        function initQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            selectedAnswer = null;
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-container').classList.remove('hidden');
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const question = quizData[currentQuestionIndex];
+            document.getElementById('current-question').textContent = currentQuestionIndex + 1;
+            document.getElementById('total-questions').textContent = quizData.length;
+            document.getElementById('score').textContent = score;
+            document.getElementById('question-text').textContent = question.question;
+            
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.className = 'w-full text-left p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors';
+                button.textContent = option;
+                button.onclick = () => selectAnswer(index, button);
+                optionsContainer.appendChild(button);
+            });
+            
+            document.getElementById('next-btn').classList.add('hidden');
+            selectedAnswer = null;
+        }
+
+        function selectAnswer(answerIndex, buttonElement) {
+            if (selectedAnswer !== null) return; // Already answered
+            
+            selectedAnswer = answerIndex;
+            const question = quizData[currentQuestionIndex];
+            const isCorrect = answerIndex === question.correct;
+            
+            // Update score
+            if (isCorrect) {
+                score++;
+                document.getElementById('score').textContent = score;
+            }
+            
+            // Style all buttons
+            const buttons = document.querySelectorAll('#options-container button');
+            buttons.forEach((btn, index) => {
+                btn.disabled = true;
+                if (index === question.correct) {
+                    btn.classList.add('bg-green-100', 'border-green-500', 'text-green-700');
+                } else if (index === answerIndex && !isCorrect) {
+                    btn.classList.add('bg-red-100', 'border-red-500', 'text-red-700');
+                } else {
+                    btn.classList.add('bg-gray-100', 'text-gray-500');
+                }
+            });
+            
+            // Add animation
+            buttonElement.classList.add(isCorrect ? 'quiz-correct' : 'quiz-wrong');
+            
+            // Show next button
+            document.getElementById('next-btn').classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            
+            if (currentQuestionIndex >= quizData.length) {
+                showQuizResult();
+            } else {
+                showQuestion();
+            }
+        }
+
+        function showQuizResult() {
+            document.getElementById('quiz-container').classList.add('hidden');
+            document.getElementById('quiz-result').classList.remove('hidden');
+            document.getElementById('final-score').textContent = score;
+            
+            let message = '';
+            if (score >= 16) {
+                message = '🎉 Luar biasa! Anda sangat memahami sejarah Indonesia!';
+            } else if (score >= 12) {
+                message = '👍 Bagus! Pemahaman Anda cukup baik tentang sejarah Indonesia.';
+            } else if (score >= 8) {
+                message = '📚 Tidak buruk, tapi masih perlu belajar lebih banyak.';
+            } else {
+                message = '💪 Jangan menyerah! Pelajari materi lagi dan coba sekali lagi.';
+            }
+            
+            document.getElementById('result-message').textContent = message;
+        }
+
+        function restartQuiz() {
+            initQuiz();
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('timeline-modal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('timeline-modal')) {
+                closeModal();
+            }
+        });
+
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', () => {
+            showSection('timeline');
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98295a3e41933f4b',t:'MTc1ODQ1NTUwNS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
